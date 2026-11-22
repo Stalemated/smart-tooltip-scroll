@@ -1,9 +1,13 @@
 package com.stalemated.sts.compat.legendarytooltips;
 
+//? if !iceberg_1_3 {
 import com.anthonyhilyard.iceberg.util.Tooltips;
+import com.anthonyhilyard.legendarytooltips.tooltip.PaddingComponent;
+//?} else {
+/*import com.anthonyhilyard.iceberg.component.TitleBreakComponent;
+*///?}
 import com.anthonyhilyard.legendarytooltips.config.LegendaryTooltipsConfig;
 import com.anthonyhilyard.legendarytooltips.tooltip.ItemModelComponent;
-import com.anthonyhilyard.legendarytooltips.tooltip.PaddingComponent;
 import com.stalemated.sts.compat.TierifyTooltip;
 import com.stalemated.sts.resize.TitleOverflowMode;
 import com.stalemated.sts.resize.TooltipStyle;
@@ -30,7 +34,11 @@ public final class LegendaryTooltipsStyle implements TooltipStyle {
     public int titleLength(List<ClientTooltipComponent> components) {
         for (int i = 0; i < components.size(); i++) {
             ClientTooltipComponent component = components.get(i);
+            //? if !iceberg_1_3 {
             if (component instanceof PaddingComponent || component instanceof Tooltips.TitleBreakComponent) return i + 1;
+            //?} else {
+            /*if (component instanceof TitleBreakComponent) return i + 1;
+            *///?}
         }
         return 1;
     }

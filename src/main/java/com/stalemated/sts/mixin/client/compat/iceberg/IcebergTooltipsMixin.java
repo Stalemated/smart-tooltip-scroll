@@ -19,7 +19,11 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 @Mixin(targets = "com.anthonyhilyard.iceberg.util.Tooltips")
 public abstract class IcebergTooltipsMixin {
 
+    //? if !iceberg_1_3 {
     @ModifyArg(method = "lambda$gatherTooltipComponents$5", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;split(Lnet/minecraft/network/chat/FormattedText;I)Ljava/util/List;"), index = 1)
+    //?} else {
+    /*@ModifyArg(method = "splitLine(Lnet/minecraft/network/chat/FormattedText;Lnet/minecraft/client/gui/Font;I)Ljava/util/stream/Stream;", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;split(Lnet/minecraft/network/chat/FormattedText;I)Ljava/util/List;"), index = 1)
+    *///?}
     private static int smart_tooltip_scroll$keepLinesWhole(int width) {
         return IcebergCompat.lineWidth(width);
     }

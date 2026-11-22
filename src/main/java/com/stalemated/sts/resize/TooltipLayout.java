@@ -8,13 +8,14 @@ import com.stalemated.sts.scroll.TooltipScroll;
 import com.stalemated.sts.scroll.components.ScrollableTooltipComponent;
 import com.stalemated.sts.state.TooltipContext;
 import com.stalemated.sts.state.TooltipDraw;
+import com.stalemated.sts.util.ClientTooltipComponents;
 import com.stalemated.sts.util.TooltipWrap;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.ToIntFunction;
+import java.util.function.ToIntBiFunction;
 
 public final class TooltipLayout {
     public static final int TITLE_BODY_GAP = 2;
@@ -26,7 +27,7 @@ public final class TooltipLayout {
         return apply(components, ctx, TooltipLayout::height);
     }
 
-    public static List<ClientTooltipComponent> apply(List<ClientTooltipComponent> components, TooltipContext ctx, ToIntFunction<List<ClientTooltipComponent>> titleHeight) {
+    public static List<ClientTooltipComponent> apply(List<ClientTooltipComponent> components, TooltipContext ctx, ToIntBiFunction<List<ClientTooltipComponent>, Font> titleHeight) {
         if (components.isEmpty()) return components;
 
         TooltipStyle style = TooltipStyles.loaded();
@@ -49,7 +50,7 @@ public final class TooltipLayout {
         title = TitleOverflowStrategyFactory.getStrategy().processComponentPhase(title, font, titleMaxWidth);
         TooltipDraw.setTitleComponents(title);
 
-        List<ClientTooltipComponent> laidOut = withScrollableBody(title, rawBody, bounds.maxWidth(), bounds.maxHeight(), titleHeight.applyAsInt(title), font);
+        List<ClientTooltipComponent> laidOut = withScrollableBody(title, rawBody, bounds.maxWidth(), bounds.maxHeight(), titleHeight.applyAsInt(title, font), font);
         List<ClientTooltipComponent> body = new ArrayList<>(laidOut.subList(title.size(), laidOut.size()));
         TooltipDraw.setBodyComponents(body);
 
@@ -76,7 +77,7 @@ public final class TooltipLayout {
         List<ClientTooltipComponent> body = TooltipWrap.wrapComponents(rawBody, maxWidth, font, false);
         List<ClientTooltipComponent> laidOut = new ArrayList<>(title);
 
-        if (titleHeight + height(body) > maxHeight) {
+        if (titleHeight + height(body, font) > maxHeight) {
             body = TooltipWrap.wrapComponents(rawBody, maxWidth - ScrollableTooltipComponent.SCROLLBAR_WIDTH, font, false);
             int visibleHeight = Math.max(maxHeight - titleHeight, TooltipBounds.MIN_HEIGHT);
             ScrollableTooltipComponent scrollableBody = new ScrollableTooltipComponent(body, title, visibleHeight, maxWidth, font);
@@ -90,10 +91,10 @@ public final class TooltipLayout {
         return laidOut;
     }
 
-    public static int height(List<ClientTooltipComponent> components) {
+    public static int height(List<ClientTooltipComponent> components, Font font) {
         int height = 0;
         for (int i = 0; i < components.size(); i++) {
-            height += components.get(i).getHeight() + lineGap(i);
+            height += ClientTooltipComponents.height(components.get(i), font) + lineGap(i);
         }
         return height;
     }

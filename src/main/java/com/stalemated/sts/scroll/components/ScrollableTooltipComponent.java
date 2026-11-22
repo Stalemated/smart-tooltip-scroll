@@ -7,6 +7,7 @@ import com.stalemated.sts.resize.TooltipStyles;
 import com.stalemated.sts.resize.centering.TitleCenteringProcessor;
 import com.stalemated.sts.scroll.TooltipScroll;
 import com.stalemated.sts.state.TooltipDraw;
+import com.stalemated.sts.util.ClientTooltipComponents;
 import org.joml.Matrix4f;
 
 import java.util.List;
@@ -34,7 +35,7 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
         for (ClientTooltipComponent component : components) {
             int width = component.getWidth(textRenderer);
             if (width > maxComponentWidth) maxComponentWidth = width;
-            height += component.getHeight();
+            height += ClientTooltipComponents.height(component, textRenderer);
         }
         
         int maxPinnedWidth = TitleCenteringProcessor.getCleanPinnedWidth(pinned, textRenderer, TooltipStyles.currentModelOffset());
@@ -57,7 +58,11 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
+    //? if >=1.21.2 {
+    /*public int getHeight(Font textRenderer) {
+    *///?} else {
     public int getHeight() {
+    //?}
         return Math.min(this.totalHeight, this.maxHeight);
     }
 
@@ -73,13 +78,26 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
 
         for (ClientTooltipComponent component : components) {
             component.renderText(textRenderer, x, currentY, matrix, vertexConsumers);
-            currentY += component.getHeight();
+            currentY += ClientTooltipComponents.height(component, textRenderer);
         }
 
         vertexConsumers.endBatch();
         context.disableScissor();
     }
 
+    //? if >=1.21.2 {
+    /*@Override
+    public void renderImage(Font textRenderer, int x, int y, int width, int height, GuiGraphics context) {
+        int scroll = TooltipScroll.INSTANCE.getScrollOffset();
+
+        context.enableScissor(x, y, x + this.maxTextWidth, y + this.maxHeight);
+        int currentY = y - scroll;
+
+        for (ClientTooltipComponent component : components) {
+            component.renderImage(textRenderer, x, currentY, width, height, context);
+            currentY += component.getHeight(textRenderer);
+        }
+    *///?} else {
     @Override
     public void renderImage(Font textRenderer, int x, int y, GuiGraphics context) {
         int scroll = TooltipScroll.INSTANCE.getScrollOffset();
@@ -91,6 +109,7 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
             component.renderImage(textRenderer, x, currentY, context);
             currentY += component.getHeight();
         }
+    //?}
 
         context.disableScissor();
         

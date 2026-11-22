@@ -5,6 +5,7 @@ import com.stalemated.lib.component.IndentedTextTooltipComponent;
 import com.stalemated.sts.resize.TooltipStyles;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
 import com.stalemated.sts.state.TooltipContexts;
+import com.stalemated.sts.state.TooltipDraw;
 import org.joml.Matrix4f;
 
 import java.util.List;
@@ -43,7 +44,7 @@ public class LegendaryTieredWrapper implements ClientTooltipComponent {
         if (titleComponents != null && !titleComponents.isEmpty()) {
             ClientTooltipComponent firstComp = titleComponents.get(0);
             if (firstComp instanceof WrappedTitleTooltipComponent) {
-                return ((WrappedTitleTooltipComponent) firstComp).getFirstLineHeight();
+                return ((WrappedTitleTooltipComponent) firstComp).getFirstLineHeight(TooltipDraw.font());
             }
             return firstComp.getHeight();
         }

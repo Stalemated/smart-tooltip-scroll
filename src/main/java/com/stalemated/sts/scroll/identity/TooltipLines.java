@@ -1,5 +1,6 @@
 package com.stalemated.sts.scroll.identity;
 
+import com.stalemated.sts.util.ClientTooltipComponents;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 
@@ -14,7 +15,7 @@ public record TooltipLines(List<Line> lines) {
 
     public static TooltipLines measure(List<ClientTooltipComponent> components, Font font) {
         List<Line> lines = new ArrayList<>(components.size());
-        for (ClientTooltipComponent component : components) lines.add(new Line(component.getWidth(font), component.getHeight()));
+        for (ClientTooltipComponent component : components) lines.add(new Line(component.getWidth(font), ClientTooltipComponents.height(component, font)));
         return new TooltipLines(lines);
     }
 

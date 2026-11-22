@@ -9,7 +9,7 @@ plugins {
 
 val compatMods = listOf(
     "legendary_tooltips", "iceberg", "prism", "forge_config_api_port", "emi", "tooltip_overhaul",
-    "puffish_skills", "tierify", "necronomicon", "obscure_tooltips", "spell_engine",
+    "puffish_skills", "tierify", "necronomicon", "obscure_tooltips", "fragmentum", "spell_engine",
 )
 
 repositories {
@@ -39,7 +39,6 @@ dependencies {
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
     compatMods.forEach { mod -> findProperty("deps.$mod")?.let { modCompileOnly(it as String) } }
-    findProperty("deps.fragmentum")?.let { compileOnly(it as String) }
 
     testRuntimeOnly(files(sourceSets.main.get().compileClasspath))
 }

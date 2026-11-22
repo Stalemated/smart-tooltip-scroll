@@ -9,6 +9,7 @@ import dev.xylonity.tooltipoverhaul.client.util.TextUtils;
 import dev.xylonity.tooltipoverhaul.config.TooltipsConfig;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
 import com.stalemated.sts.state.TooltipContexts;
+import com.stalemated.sts.util.ClientTooltipComponents;
 
 import java.util.List;
 import java.util.Optional;
@@ -95,16 +96,21 @@ public class TooltipOverhaulLayoutFixer {
 
         if (instance instanceof WrappedTitleTooltipComponent wrapped) {
             if (context.hasIcon() && RenderUtils.hasRating(context)) {
-                return wrapped.getHeight() - wrapped.getFirstLineHeight();
+                return titleOverflowHeight(wrapped, context.getFont());
             }
         }
         return 0;
     }
 
     public static int adjustDrawStringY(int y) {
-        return y + getWrappedTitle(TooltipOverhaulDraw.getCurrentTOContext())
-                .map(wrapped -> wrapped.getHeight() - wrapped.getFirstLineHeight())
+        TooltipContext context = TooltipOverhaulDraw.getCurrentTOContext();
+        return y + getWrappedTitle(context)
+                .map(wrapped -> titleOverflowHeight(wrapped, context.getFont()))
                 .orElse(0);
+    }
+
+    private static int titleOverflowHeight(WrappedTitleTooltipComponent wrapped, Font font) {
+        return ClientTooltipComponents.height(wrapped, font) - wrapped.getFirstLineHeight(font);
     }
 
     public static int fixIconTitleSeparation(TooltipContext context, int separation) {
@@ -125,7 +131,7 @@ public class TooltipOverhaulLayoutFixer {
         return getWrappedTitle(context).map(wrapped -> {
             TooltipOverhaulLayoutMetrics metrics = TooltipOverhaulLayoutMetrics.calculate(context, wrapped);
 
-            int allocatedTop = wrapped.getHeight() + (metrics.originalIconSize() - PIXELS_PER_LINE);
+            int allocatedTop = ClientTooltipComponents.height(wrapped, context.getFont()) + (metrics.originalIconSize() - PIXELS_PER_LINE);
             int error = allocatedTop - metrics.getTargetDividerY();
             return originalHeight - error;
         }).orElse(originalHeight);

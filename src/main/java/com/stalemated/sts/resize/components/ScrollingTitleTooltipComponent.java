@@ -18,6 +18,7 @@ import com.stalemated.lib.util.math.ScrollMathUtil;
 
 public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements ClientTooltipComponent, StsManagedTitle {
     private static final ScrollClock TITLE_SCROLL_CLOCK = new ScrollClock();
+    private static final int HEIGHT = 10;
 
     private final FormattedCharSequence text;
     private final int maxTitleWidth;
@@ -29,9 +30,14 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
     }
 
     @Override
+    //? if >=1.21.2 {
+    /*public int getHeight(Font textRenderer) {
+    *///?} else {
     public int getHeight() {
-        return 10;
+    //?}
+        return HEIGHT;
     }
+
 
     @Override
     public int getWidth(Font textRenderer) {
@@ -71,7 +77,7 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
         GuiGraphics context = TooltipDraw.graphics();
 
         if (context != null) {
-            context.enableScissor(startX, y, endX, y + getHeight());
+            context.enableScissor(startX, y, endX, y + HEIGHT);
         }
 
         textRenderer.drawInBatch(this.text, (float) (x - scrollOffset), (float) y, -1, true, translatedMatrix, vertexConsumers, Font.DisplayMode.NORMAL, 0, 15728880);
@@ -80,9 +86,5 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
         if (context != null) {
             context.disableScissor();
         }
-    }
-
-    @Override
-    public void renderImage(Font textRenderer, int x, int y, GuiGraphics context) {
     }
 }

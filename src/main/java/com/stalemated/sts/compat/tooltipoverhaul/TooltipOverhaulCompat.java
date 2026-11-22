@@ -43,14 +43,14 @@ public class TooltipOverhaulCompat {
                 stsCtx = new TooltipContext(stack);
             }
 
-            List<ClientTooltipComponent> processed = TooltipLayout.apply(componentsListRaw, stsCtx, pinned -> {
+            List<ClientTooltipComponent> processed = TooltipLayout.apply(componentsListRaw, stsCtx, (pinned, font) -> {
                 if (pinned.isEmpty()) return 0;
 
                 if (pinned.get(0) instanceof WrappedTitleTooltipComponent wrapped) {
                     TooltipOverhaulLayoutMetrics metrics = TooltipOverhaulLayoutMetrics.calculate(context, wrapped);
                     return metrics.getTargetDividerY();
                 }
-                return TooltipLayout.height(pinned);
+                return TooltipLayout.height(pinned, font);
             });
             
             ((TooltipContextAccessor) context).smart_tooltip_scroll$setComponents(processed);

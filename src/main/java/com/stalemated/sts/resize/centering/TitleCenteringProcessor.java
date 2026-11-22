@@ -7,6 +7,7 @@ import com.stalemated.sts.resize.components.ScrollingTitleTooltipComponent;
 import com.stalemated.sts.resize.components.StsIndentedTextTooltipComponent;
 import com.stalemated.sts.resize.components.TruncatedTitleTooltipComponent;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
+import com.stalemated.sts.util.ClientTooltipComponents;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -83,7 +84,7 @@ public class TitleCenteringProcessor {
         int bottomPadding = 0;
 
         if (comp instanceof StsIndentedTextTooltipComponent stsInd) {
-            bottomPadding = Math.max(0, stsInd.getHeight() - PIXELS_PER_LINE);
+            bottomPadding = Math.max(0, ClientTooltipComponents.height(stsInd, font) - PIXELS_PER_LINE);
         }
         
         if (TooltipStyles.drawsModelOffsetNatively()) {

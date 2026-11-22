@@ -159,15 +159,55 @@ runtime.emi = ["emi"]
 ["1.21.1"]
 mod.mc_releases = ["1.21", "1.21.1"]
 deps.yacl = "3.8.1+1.21.1"
+compat.iceberg_1_3 = true
 
 [fabric."1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
 deps.fabric_api = "0.116.17+1.21.1"
 deps.modmenu = "11.0.5"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:f4suO4vX"
+deps.iceberg = "maven.modrinth:iceberg:7ITFAyW8"
+deps.prism = "maven.modrinth:prism-lib:obM5d9Uv"
+deps.forge_config_api_port = "maven.modrinth:forge-config-api-port:N5qzq0XV"
+deps.emi = "dev.emi:emi-fabric:1.1.24+1.21.1"
+deps.tooltip_overhaul = "maven.modrinth:tooltip-overhaul:mZzWxvoX"
+deps.puffish_skills = "maven.modrinth:skills:ppOVyisF"
+deps.obscure_tooltips = "maven.modrinth:obscure-tooltips:o7tdcAy7"
+deps.fragmentum = "maven.modrinth:fragmentum:xaaQmZf2"
+deps.spell_engine = "maven.modrinth:spell-engine:PITgFMUu"
+deps.spell_power = "maven.modrinth:spell-power:IyVyrKj8"
+deps.player_animator = "maven.modrinth:playeranimator:CkedfDp3"
+deps.cloth_config = "maven.modrinth:cloth-config:HpMb5wGb"
+deps.mixinextras_fabric = "io.github.llamalad7:mixinextras-fabric:0.5.5"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
+runtime.iceberg = ["iceberg"]
+runtime.emi = ["emi"]
+runtime.tooltip_overhaul = ["tooltip_overhaul"]
+runtime.puffish_skills = ["puffish_skills"]
+runtime.spell_engine = ["spell_engine", "spell_power", "player_animator", "cloth_config", "mixinextras_fabric"]
 
 [neoforge."1.21.1"]
 mod.mc_compat = "[1.21, 1.21.1]"
 deps.neo_loader = "21.1.251"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:BabRJO04"
+deps.iceberg = "maven.modrinth:iceberg:IMssx9du"
+deps.prism = "maven.modrinth:prism-lib:kMcz2lDj"
+deps.emi = "dev.emi:emi-neoforge:1.1.24+1.21.1"
+deps.tooltip_overhaul = "maven.modrinth:tooltip-overhaul:j00qCZqC"
+deps.puffish_skills = "maven.modrinth:skills:8tfcI2wU"
+deps.obscure_tooltips = "maven.modrinth:obscure-tooltips:Yo2oNdw1"
+deps.fragmentum = "maven.modrinth:fragmentum:kCXNhuIV"
+deps.spell_engine = "maven.modrinth:spell-engine:IYoY9AHA"
+deps.spell_power = "maven.modrinth:spell-power:RFCD8Aio"
+deps.player_animator = "maven.modrinth:playeranimator:HJZB6bmA"
+deps.cloth_config = "maven.modrinth:cloth-config:izKINKFg"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
+runtime.iceberg = ["iceberg"]
+runtime.emi = ["emi"]
+runtime.tooltip_overhaul = ["tooltip_overhaul"]
+runtime.puffish_skills = ["puffish_skills"]
+runtime.obscure_tooltips = ["obscure_tooltips", "fragmentum"]
+runtime.spell_engine = ["spell_engine", "spell_power", "player_animator", "cloth_config"]
 
 
 ["1.21.4"]
@@ -178,10 +218,25 @@ deps.yacl = "3.8.1+1.21.4"
 mod.mc_compat = ">=1.21.2 <=1.21.4"
 deps.fabric_api = "0.115.0+1.21.4"
 deps.modmenu = "13.0.4"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:7xI8xla5"
+deps.iceberg = "maven.modrinth:iceberg:JQsyoArU"
+deps.prism = "maven.modrinth:prism-lib:gFPeFgX2"
+deps.forge_config_api_port = "maven.modrinth:forge-config-api-port:SSKF75hc"
+deps.puffish_skills = "maven.modrinth:skills:1anWxJ13"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
+runtime.iceberg = ["iceberg"]
+runtime.puffish_skills = ["puffish_skills"]
 
 [neoforge."1.21.4"]
 mod.mc_compat = "[1.21.2, 1.21.4]"
 deps.neo_loader = "21.4.150"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:6KgbcZvj"
+deps.iceberg = "maven.modrinth:iceberg:LXZoNxtR"
+deps.prism = "maven.modrinth:prism-lib:AM3oL6VK"
+deps.puffish_skills = "maven.modrinth:skills:IhRQ2sTk"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
+runtime.iceberg = ["iceberg"]
+runtime.puffish_skills = ["puffish_skills"]
 
 
 ["1.21.5"]

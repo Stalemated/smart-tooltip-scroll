@@ -31,10 +31,17 @@ public class CenteredTextTooltipComponent extends ClientTextTooltip implements C
         return textRenderer.width(this.text) + this.xOffset;
     }
 
+    //? if >=1.21.2 {
+    /*@Override
+    public int getHeight(Font textRenderer) {
+        return super.getHeight(textRenderer) + this.bottomPadding;
+    }
+    *///?} else {
     @Override
     public int getHeight() {
         return super.getHeight() + this.bottomPadding;
     }
+    //?}
 
     @Override
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {

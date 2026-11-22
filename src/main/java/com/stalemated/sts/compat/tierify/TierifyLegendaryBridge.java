@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.item.ItemStack;
@@ -91,11 +92,11 @@ public class TierifyLegendaryBridge {
         }
     }
 
-    public static int getPredictedPinnedHeight(List<ClientTooltipComponent> pinned) {
+    public static int getPredictedPinnedHeight(List<ClientTooltipComponent> pinned, Font font) {
         int extraWidth = TooltipStyles.currentModelOffset();
         
         if (extraWidth > 0 && !pinned.isEmpty()) {
-            int wrapperHeight = getWrapperHeight(pinned, extraWidth);
+            int wrapperHeight = getWrapperHeight(pinned, extraWidth, font);
             int paddingHeight = TooltipLayout.lineGap(0);
             if (pinned.size() > 1) paddingHeight += TITLE_BODY_GAP; // Compensate for PaddingComponent
             
@@ -110,7 +111,7 @@ public class TierifyLegendaryBridge {
         return rawPinnedHeight;
     }
 
-    public static int getWrapperHeight(List<ClientTooltipComponent> pinned, int extraWidth) {
+    public static int getWrapperHeight(List<ClientTooltipComponent> pinned, int extraWidth, Font font) {
         int titleHeight = 0;
         for (ClientTooltipComponent component : pinned) {
             titleHeight += component.getHeight();
@@ -118,7 +119,7 @@ public class TierifyLegendaryBridge {
 
         int firstLineHeight = pinned.get(0).getHeight();
         if (pinned.get(0) instanceof WrappedTitleTooltipComponent) {
-            firstLineHeight = ((WrappedTitleTooltipComponent) pinned.get(0)).getFirstLineHeight();
+            firstLineHeight = ((WrappedTitleTooltipComponent) pinned.get(0)).getFirstLineHeight(font);
         }
         int yOffset = Math.max(0, (extraWidth - firstLineHeight) / 2);
         return Math.max(extraWidth, yOffset * 2 + titleHeight - TITLE_BODY_GAP);

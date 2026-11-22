@@ -2,7 +2,12 @@ package com.stalemated.sts.compat.obscure.component;
 
 import com.stalemated.sts.config.SmartTooltipScrollConfigRegistry;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
+//? if <1.21 {
 import dev.obscuria.fragmentum.util.color.ARGB;
+//?} else {
+/*import dev.obscuria.fragmentum.api.common.color.ARGB;
+import dev.obscuria.fragmentum.api.common.color.ColorsKt;
+*///?}
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.component.BlankComponent;
 import dev.obscuria.tooltips.client.component.HeaderComponent;
@@ -21,12 +26,17 @@ public class StsObscureHeaderComponent implements ClientTooltipComponent {
     public static final int VERTICAL_PADDING = 1;
     public static final int OT_EFFECT_OFFSET_X = 10;
     public static final int OT_EFFECT_OFFSET_Y = 11;
+    //? if >=1.21 {
+    /*private static final ARGB SEPARATOR_EDGE = ColorsKt.argbOf(0x00FFFFFF);
+    private static final ARGB SEPARATOR_CENTER = ColorsKt.argbOf(0x60FFFFFF);
+    *///?}
 
     private final TooltipState state;
     private final ClientTooltipComponent title;
     private final ClientTooltipComponent label;
     private final boolean drawSeparator;
-    private final ARGB separatorColor;
+    private final ARGB separatorCenter;
+    private final ARGB separatorEdge;
     private final int totalHeight;
     private int totalWidth = -1;
 
@@ -34,8 +44,15 @@ public class StsObscureHeaderComponent implements ClientTooltipComponent {
         this.state = original.state();
         this.title = processedTitle;
         this.label = original.label();
+        //? if <1.21 {
         this.drawSeparator = original.drawSeparator();
-        this.separatorColor = original.separatorColor();
+        this.separatorCenter = original.separatorColor();
+        this.separatorEdge = original.separatorColor().withAlpha(0f);
+        //?} else {
+        /*this.drawSeparator = original.drawDelimiter();
+        this.separatorCenter = SEPARATOR_CENTER;
+        this.separatorEdge = SEPARATOR_EDGE;
+        *///?}
 
         int titleHeight = processedTitle.getHeight();
         boolean hasLabel = ClientConfig.LABELS_ENABLED.get() && !(this.label instanceof BlankComponent);
@@ -113,8 +130,7 @@ public class StsObscureHeaderComponent implements ClientTooltipComponent {
         int separatorY = y + totalHeight - SEPARATOR_HEIGHT;
         int currentWidth = (this.totalWidth > 0) ? this.totalWidth : getWidth(textRenderer);
         int length = currentWidth / 2;
-        ARGB edgeColor = separatorColor.withAlpha(0f);
-        GraphicUtils.drawHLine(context, x, separatorY, length, edgeColor, separatorColor);
-        GraphicUtils.drawHLine(context, x + length, separatorY, 1 + length, separatorColor, edgeColor);
+        GraphicUtils.drawHLine(context, x, separatorY, length, separatorEdge, separatorCenter);
+        GraphicUtils.drawHLine(context, x + length, separatorY, 1 + length, separatorCenter, separatorEdge);
     }
 }

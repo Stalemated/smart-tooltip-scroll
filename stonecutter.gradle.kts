@@ -14,6 +14,7 @@ stonecutter parameters {
     constants {
         match(loader, "fabric", "neoforge", "forge")
         putAll(COMPAT_PACKAGES.keys.associateWith { properties.getOrNull<String>("deps.$it") != null })
+        put("iceberg_1_3", properties.getOrNull<Boolean>("compat.iceberg_1_3") == true)
     }
 
     replacements {

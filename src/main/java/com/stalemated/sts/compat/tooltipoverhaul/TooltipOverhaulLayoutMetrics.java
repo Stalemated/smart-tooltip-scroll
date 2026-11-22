@@ -4,6 +4,7 @@ import dev.xylonity.tooltipoverhaul.client.render.TooltipContext;
 import dev.xylonity.tooltipoverhaul.client.util.Constants;
 import dev.xylonity.tooltipoverhaul.client.util.RenderUtils;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
+import com.stalemated.sts.util.ClientTooltipComponents;
 
 import static com.stalemated.sts.scroll.ScrollState.PIXELS_PER_LINE;
 
@@ -13,7 +14,7 @@ public record TooltipOverhaulLayoutMetrics(int requiredDividerY, int defaultDivi
     public static TooltipOverhaulLayoutMetrics calculate(TooltipContext context, WrappedTitleTooltipComponent wrapped) {
         int originalIconSize = Constants.getIconSize(context);
         int extraY = originalIconSize / 2;
-        int wrappedHeight = wrapped.getHeight();
+        int wrappedHeight = ClientTooltipComponents.height(wrapped, context.getFont());
         
         int contentEnd;
         int currentYAdded;
