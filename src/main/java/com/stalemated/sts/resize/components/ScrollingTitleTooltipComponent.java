@@ -10,9 +10,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.FormattedCharSequence;
+//? if <1.21.6 {
+import net.minecraft.client.renderer.MultiBufferSource;
 import org.joml.Matrix4f;
+//?}
 import com.stalemated.lib.util.math.ScrollClock;
 import com.stalemated.lib.util.math.ScrollMathUtil;
 
@@ -53,10 +55,18 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
     }
 
     @Override
+    //? if >=1.21.6 {
+    /*public void renderText(GuiGraphics graphics, Font textRenderer, int x, int y) {
+    *///?} else {
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {
+    //?}
         int textWidth = textRenderer.width(this.text);
         if (textWidth <= this.maxTitleWidth) {
+            //? if >=1.21.6 {
+            /*graphics.drawString(textRenderer, this.text, x, y, -1, true);
+            *///?} else {
             textRenderer.drawInBatch(this.text, (float) x, (float) y, -1, true, matrix, vertexConsumers, Font.DisplayMode.NORMAL, 0, 15728880);
+            //?}
             return;
         }
 
@@ -69,6 +79,11 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
         if (!TooltipStyles.drawsModelOffsetNatively()) startX += offset;
         int endX = x + this.maxTitleWidth;
 
+        //? if >=1.21.6 {
+        /*graphics.enableScissor(startX, y, endX, y + HEIGHT);
+        graphics.drawString(textRenderer, this.text, x - scrollOffset, y, -1, true);
+        graphics.disableScissor();
+        *///?} else {
         vertexConsumers.endBatch();
 
         Matrix4f translatedMatrix = new Matrix4f(matrix);
@@ -86,5 +101,6 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
         if (context != null) {
             context.disableScissor();
         }
+        //?}
     }
 }

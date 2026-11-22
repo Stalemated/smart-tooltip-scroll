@@ -2,15 +2,17 @@ package com.stalemated.sts.resize.components;
 
 import com.stalemated.sts.util.ClientTooltipComponents;
 import com.stalemated.sts.util.StsManagedTitle;
-import org.joml.Matrix4f;
 
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
+//? if <1.21.6 {
+import net.minecraft.client.renderer.MultiBufferSource;
+import org.joml.Matrix4f;
+//?}
 
 public class WrappedTitleTooltipComponent extends ClientTextTooltip implements ClientTooltipComponent, StsManagedTitle {
 
@@ -62,10 +64,18 @@ public class WrappedTitleTooltipComponent extends ClientTextTooltip implements C
     //?}
 
     @Override
+    //? if >=1.21.6 {
+    /*public void renderText(GuiGraphics graphics, Font textRenderer, int x, int y) {
+    *///?} else {
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {
+    //?}
         int currentY = y;
         for (ClientTooltipComponent line : this.wrappedLines) {
+            //? if >=1.21.6 {
+            /*line.renderText(graphics, textRenderer, x, currentY);
+            *///?} else {
             line.renderText(textRenderer, x, currentY, matrix, vertexConsumers);
+            //?}
             currentY += ClientTooltipComponents.height(line, textRenderer);
         }
     }

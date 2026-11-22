@@ -6,15 +6,17 @@ import com.stalemated.sts.resize.TooltipBounds;
 import com.stalemated.sts.resize.TooltipStyles;
 import com.stalemated.sts.resize.centering.TitleCenteringProcessor;
 import com.stalemated.sts.scroll.TooltipScroll;
-import com.stalemated.sts.state.TooltipDraw;
 import com.stalemated.sts.util.ClientTooltipComponents;
-import org.joml.Matrix4f;
 
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+//? if <1.21.6 {
+import com.stalemated.sts.state.TooltipDraw;
 import net.minecraft.client.renderer.MultiBufferSource;
+import org.joml.Matrix4f;
+//?}
 
 public class ScrollableTooltipComponent implements ClientTooltipComponent {
     private final List<ClientTooltipComponent> components;
@@ -67,20 +69,29 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
+    //? if >=1.21.6 {
+    /*public void renderText(GuiGraphics context, Font textRenderer, int x, int y) {
+    *///?} else {
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {
         GuiGraphics context = TooltipDraw.graphics();
         if (context == null) return;
+        vertexConsumers.endBatch();
+    //?}
 
         int scroll = TooltipScroll.INSTANCE.getScrollOffset();
-        vertexConsumers.endBatch();
         context.enableScissor(x, y, x + this.maxTextWidth, y + this.maxHeight);
         int currentY = y - scroll;
 
         for (ClientTooltipComponent component : components) {
+            //? if >=1.21.6 {
+            /*component.renderText(context, textRenderer, x, currentY);
+            *///?} else {
             component.renderText(textRenderer, x, currentY, matrix, vertexConsumers);
+            //?}
             currentY += ClientTooltipComponents.height(component, textRenderer);
         }
 
+        //? if <1.21.6
         vertexConsumers.endBatch();
         context.disableScissor();
     }

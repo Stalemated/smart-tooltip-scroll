@@ -4,9 +4,13 @@ import com.stalemated.sts.util.StsManagedTitle;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.FormattedCharSequence;
+//? if >=1.21.6 {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?} else {
+import net.minecraft.client.renderer.MultiBufferSource;
 import org.joml.Matrix4f;
+//?}
 
 public class CenteredTextTooltipComponent extends ClientTextTooltip implements ClientTooltipComponent, StsManagedTitle {
     private final FormattedCharSequence text;
@@ -44,7 +48,12 @@ public class CenteredTextTooltipComponent extends ClientTextTooltip implements C
     //?}
 
     @Override
+    //? if >=1.21.6 {
+    /*public void renderText(GuiGraphics graphics, Font textRenderer, int x, int y) {
+        super.renderText(graphics, textRenderer, x + this.xOffset + this.centerOffset, y);
+    *///?} else {
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {
         super.renderText(textRenderer, x + this.xOffset + this.centerOffset, y, matrix, vertexConsumers);
+    //?}
     }
 }
