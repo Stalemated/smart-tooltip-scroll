@@ -3,7 +3,7 @@ package com.stalemated.sts.resize.components;
 import com.stalemated.lib.component.IndentedTextTooltipComponent;
 import com.stalemated.sts.util.StsManagedTitle;
 //? if >=1.21.2
-/*import net.minecraft.client.gui.Font;*/
+//import net.minecraft.client.gui.Font;
 import net.minecraft.util.FormattedCharSequence;
 
 public class StsIndentedTextTooltipComponent extends IndentedTextTooltipComponent implements StsManagedTitle {

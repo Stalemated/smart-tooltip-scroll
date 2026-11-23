@@ -1,5 +1,6 @@
 {
   "category.smart_tooltip_scroll.keys": "Smart Tooltip Scroll",
+  "key.category.smart_tooltip_scroll.keys": "Smart Tooltip Scroll",
   "key.smart_tooltip_scroll.bypass_scroll": "Bypass Tooltip Scrolling",
 
   "smart_tooltip_scroll.config.title": "Scroll & Custom Tooltip Dimensions",
