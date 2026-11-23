@@ -322,7 +322,7 @@ deps.forge_config_api_port = "maven.modrinth:forge-config-api-port:uXrWPsCu"
 deps.obscure_tooltips = "maven.modrinth:obscure-tooltips:HVCkWxdX"
 deps.fragmentum = "maven.modrinth:fragmentum:dw7E7DpQ"
 deps.puffish_skills = "maven.modrinth:skills:3KyjJtKL"
-runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
 runtime.iceberg = ["iceberg"]
 runtime.obscure_tooltips = ["obscure_tooltips", "fragmentum", "forge_config_api_port"]
 runtime.puffish_skills = ["puffish_skills"]
@@ -353,11 +353,10 @@ deps.modmenu = "18.0.2"
 deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:f02TIUcN"
 deps.iceberg = "maven.modrinth:iceberg:UujfCDsB"
 deps.prism = "maven.modrinth:prism-lib:uxupbyjR"
-deps.forge_config_api_port = "maven.modrinth:forge-config-api-port:J2q1Fj7S"
 deps.tooltip_overhaul = "maven.modrinth:tooltip-overhaul:vjmAXQQv"
 deps.puffish_skills = "maven.modrinth:skills:Uhs6RdHK"
 deps.spell_engine = "maven.modrinth:spell-engine:l9aceuXX"
-runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
 runtime.iceberg = ["iceberg"]
 runtime.puffish_skills = ["puffish_skills"]
 
@@ -386,10 +385,29 @@ deps.yacl = "3.9.7+26.2"
 mod.mc_compat = "~26.2"
 deps.fabric_api = "0.161.0+26.2"
 deps.modmenu = "20.0.3"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:HWLtBiDe"
+deps.iceberg = "maven.modrinth:iceberg:c69GepxX"
+deps.prism = "maven.modrinth:prism-lib:aqZytbKT"
+deps.puffish_skills = "maven.modrinth:skills:uijj8Imm"
+deps.spell_engine = "maven.modrinth:spell-engine:QBsRwj9A"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
+runtime.iceberg = ["iceberg"]
 
 [neoforge."26.2"]
 mod.mc_compat = "[26.2, 26.3)"
 deps.neo_loader = "26.2.0.88"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:Sdm37JVS"
+deps.iceberg = "maven.modrinth:iceberg:a9lfJkkL"
+deps.prism = "maven.modrinth:prism-lib:cte0JcFF"
+deps.puffish_skills = "maven.modrinth:skills:H5L5TjwR"
+deps.spell_engine = "maven.modrinth:spell-engine:DbbLUV7t"
+deps.spell_power = "maven.modrinth:spell-power:JlBYCif9"
+deps.player_animation_library = "maven.modrinth:player-animation-library:HehiWi0E"
+deps.cloth_config = "maven.modrinth:cloth-config:zErG1kOw"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
+runtime.iceberg = ["iceberg"]
+runtime.puffish_skills = ["puffish_skills"]
+runtime.spell_engine = ["spell_engine", "spell_power", "player_animation_library", "cloth_config"]
 
 
 ["26.3"]
