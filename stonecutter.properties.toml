@@ -2,7 +2,7 @@ mod.id = "smart_tooltip_scroll"
 mod.name = "Smart Tooltip Scroll"
 mod.group = "com.stalemated.sts"
 mod.artifact = "smart_tooltip_scroll"
-mod.version = "2.4.0"
+mod.version = "3.0.0"
 mod.description = "Dynamically resizes and scrolls oversized tooltips while keeping the item title anchored."
 mod.author = "Stalemated"
 mod.sources = "https://github.com/Stalemated/smart-tooltip-scroll"
@@ -19,8 +19,8 @@ deps.log4j = "2.19.0"
 deps.slib = "4.1.0.5"
 deps.jankson = "1.2.3"
 
-publish.modrinth_id = ""
-publish.curseforge_id = ""
+publish.modrinth_id = "ZdbrmhGV"
+publish.curseforge_id = "1576147"
 publish.type = "stable"
 publish.modrinth_environment = "client_only"
 publish.requires = ["s-lib"]
@@ -419,9 +419,29 @@ mod.mc_compat = "~26.3"
 deps.fabric_api = "0.161.0+26.3"
 deps.fabric_loader = "0.19.5"
 deps.modmenu = "21.0.0"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:Yqi0k5XH"
+deps.iceberg = "maven.modrinth:iceberg:zhVGUJyW"
+deps.prism = "maven.modrinth:prism-lib:ETN2U7Rc"
+deps.puffish_skills = "maven.modrinth:skills:VCmaVWxo"
+deps.spell_engine = "maven.modrinth:spell-engine:kgVsejrW"
+deps.spell_power = "maven.modrinth:spell-power:YdRPWTj8"
+deps.player_animation_library = "maven.modrinth:player-animation-library:lQIjpkZc"
+deps.cloth_config = "maven.modrinth:cloth-config:fg2uyxOW"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
+runtime.iceberg = ["iceberg"]
+runtime.puffish_skills = ["puffish_skills"]
+runtime.spell_engine = ["spell_engine", "spell_power", "player_animation_library", "cloth_config"]
 
 [neoforge."26.3"]
 mod.mc_compat = "[26.3, 26.4)"
 deps.neo_loader = "26.3.0.13-beta"
+deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:xCAAlTwR"
+deps.iceberg = "maven.modrinth:iceberg:fDp20czx"
+deps.prism = "maven.modrinth:prism-lib:Gq0e9n8N"
+deps.puffish_skills = "maven.modrinth:skills:ppBy5v5G"
+deps.spell_engine = "maven.modrinth:spell-engine:LY058I9B"
+runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
+runtime.iceberg = ["iceberg"]
+runtime.puffish_skills = ["puffish_skills"]
 
 

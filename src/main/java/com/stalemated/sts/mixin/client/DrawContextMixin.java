@@ -25,7 +25,11 @@ import java.util.List;
 @Mixin(GuiGraphics.class)
 public abstract class DrawContextMixin {
     @Unique
-    //? if >=26.1 && neoforge {
+    //? if >=26.3 && neoforge {
+    /*private static final String DRAW_TOOLTIP = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/ResourceLocation;ZLnet/minecraft/world/item/ItemStack;)V";
+    *///?} elif >=26.3 {
+    /*private static final String DRAW_TOOLTIP = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/ResourceLocation;Z)V";
+    *///?} elif >=26.1 && neoforge {
     /*private static final String DRAW_TOOLTIP = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/item/ItemStack;)V";
     *///?} elif >=26.1 {
     /*private static final String DRAW_TOOLTIP = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/ResourceLocation;)V";
@@ -44,6 +48,13 @@ public abstract class DrawContextMixin {
         *///?} else
         VanillaTooltip.beginDraw((GuiGraphics) (Object) this, font);
     }
+
+    //? if >=26.3 {
+    /*@Inject(method = DRAW_TOOLTIP, at = @At("HEAD"))
+    private void smart_tooltip_scroll$readTitleGap(CallbackInfo ci, @Local(argsOnly = true) boolean extraSpaceAfterFirstLine) {
+        TooltipDraw.setTitleGap(extraSpaceAfterFirstLine);
+    }
+    *///?}
 
     @ModifyVariable(method = DRAW_TOOLTIP, at = @At("HEAD"), argsOnly = true)
     private List<ClientTooltipComponent> smart_tooltip_scroll$layOut(List<ClientTooltipComponent> list) {

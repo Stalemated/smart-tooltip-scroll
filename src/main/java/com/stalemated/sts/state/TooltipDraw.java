@@ -21,6 +21,7 @@ public final class TooltipDraw {
     private static Font font;
     private static List<ClientTooltipComponent> titleComponents = List.of();
     private static List<ClientTooltipComponent> bodyComponents = List.of();
+    private static boolean titleGap = true;
 
     private TooltipDraw() {
     }
@@ -39,6 +40,7 @@ public final class TooltipDraw {
         font = null;
         titleComponents = List.of();
         bodyComponents = List.of();
+        titleGap = true;
         TooltipContexts.clear();
         SharedTooltipState.clearCustomDimensionsRequest();
     }
@@ -78,5 +80,13 @@ public final class TooltipDraw {
 
     public static void setBodyComponents(List<ClientTooltipComponent> components) {
         bodyComponents = components;
+    }
+
+    public static boolean hasTitleGap() {
+        return titleGap;
+    }
+
+    public static void setTitleGap(boolean drawsTitleGap) {
+        titleGap = drawsTitleGap;
     }
 }

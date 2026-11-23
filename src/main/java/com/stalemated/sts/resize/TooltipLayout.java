@@ -111,7 +111,7 @@ public final class TooltipLayout {
     }
 
     public static int lineGap(int line) {
-        return line == 0 ? TITLE_BODY_GAP : 0;
+        return line == 0 && TooltipDraw.hasTitleGap() ? TITLE_BODY_GAP : 0;
     }
 
     private static int titleMaxWidth(TooltipStyle style, int maxWidth, int modelOffset) {
