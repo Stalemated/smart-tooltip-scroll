@@ -5,7 +5,11 @@ import com.stalemated.sts.util.StsManagedTitle;
 
 import java.util.List;
 import net.minecraft.client.gui.Font;
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
 import net.minecraft.client.gui.GuiGraphics;
+//?}
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
@@ -64,14 +68,18 @@ public class WrappedTitleTooltipComponent extends ClientTextTooltip implements C
     //?}
 
     @Override
-    //? if >=1.21.6 {
+    //? if >=26.1 {
+    /*public void extractText(GuiGraphicsExtractor graphics, Font textRenderer, int x, int y) {
+    *///?} elif >=1.21.6 {
     /*public void renderText(GuiGraphics graphics, Font textRenderer, int x, int y) {
     *///?} else {
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {
     //?}
         int currentY = y;
         for (ClientTooltipComponent line : this.wrappedLines) {
-            //? if >=1.21.6 {
+            //? if >=26.1 {
+            /*line.extractText(graphics, textRenderer, x, currentY);
+            *///?} elif >=1.21.6 {
             /*line.renderText(graphics, textRenderer, x, currentY);
             *///?} else {
             line.renderText(textRenderer, x, currentY, matrix, vertexConsumers);
@@ -80,7 +88,16 @@ public class WrappedTitleTooltipComponent extends ClientTextTooltip implements C
         }
     }
 
-    //? if >=1.21.2 {
+    //? if >=26.1 {
+    /*@Override
+    public void extractImage(Font textRenderer, int x, int y, int width, int height, GuiGraphicsExtractor context) {
+        int currentY = y;
+        for (ClientTooltipComponent line : this.wrappedLines) {
+            line.extractImage(textRenderer, x, currentY, width, height, context);
+            currentY += line.getHeight(textRenderer);
+        }
+    }
+    *///?} elif >=1.21.2 {
     /*@Override
     public void renderImage(Font textRenderer, int x, int y, int width, int height, GuiGraphics context) {
         int currentY = y;

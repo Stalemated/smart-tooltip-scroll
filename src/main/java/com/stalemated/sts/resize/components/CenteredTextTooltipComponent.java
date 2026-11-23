@@ -5,7 +5,9 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.util.FormattedCharSequence;
-//? if >=1.21.6 {
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} elif >=1.21.6 {
 /*import net.minecraft.client.gui.GuiGraphics;
 *///?} else {
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -48,7 +50,10 @@ public class CenteredTextTooltipComponent extends ClientTextTooltip implements C
     //?}
 
     @Override
-    //? if >=1.21.6 {
+    //? if >=26.1 {
+    /*public void extractText(GuiGraphicsExtractor graphics, Font textRenderer, int x, int y) {
+        super.extractText(graphics, textRenderer, x + this.xOffset + this.centerOffset, y);
+    *///?} elif >=1.21.6 {
     /*public void renderText(GuiGraphics graphics, Font textRenderer, int x, int y) {
         super.renderText(graphics, textRenderer, x + this.xOffset + this.centerOffset, y);
     *///?} else {

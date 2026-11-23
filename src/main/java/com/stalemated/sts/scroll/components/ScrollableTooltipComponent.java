@@ -10,7 +10,11 @@ import com.stalemated.sts.util.ClientTooltipComponents;
 
 import java.util.List;
 import net.minecraft.client.gui.Font;
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
 import net.minecraft.client.gui.GuiGraphics;
+//?}
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 //? if <1.21.6 {
 import com.stalemated.sts.state.TooltipDraw;
@@ -69,7 +73,9 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    //? if >=1.21.6 {
+    //? if >=26.1 {
+    /*public void extractText(GuiGraphicsExtractor context, Font textRenderer, int x, int y) {
+    *///?} elif >=1.21.6 {
     /*public void renderText(GuiGraphics context, Font textRenderer, int x, int y) {
     *///?} else {
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {
@@ -83,7 +89,9 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
         int currentY = y - scroll;
 
         for (ClientTooltipComponent component : components) {
-            //? if >=1.21.6 {
+            //? if >=26.1 {
+            /*component.extractText(context, textRenderer, x, currentY);
+            *///?} elif >=1.21.6 {
             /*component.renderText(context, textRenderer, x, currentY);
             *///?} else {
             component.renderText(textRenderer, x, currentY, matrix, vertexConsumers);
@@ -96,7 +104,19 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
         context.disableScissor();
     }
 
-    //? if >=1.21.2 {
+    //? if >=26.1 {
+    /*@Override
+    public void extractImage(Font textRenderer, int x, int y, int width, int height, GuiGraphicsExtractor context) {
+        int scroll = TooltipScroll.INSTANCE.getScrollOffset();
+
+        context.enableScissor(x, y, x + this.maxTextWidth, y + this.maxHeight);
+        int currentY = y - scroll;
+
+        for (ClientTooltipComponent component : components) {
+            component.extractImage(textRenderer, x, currentY, width, height, context);
+            currentY += component.getHeight(textRenderer);
+        }
+    *///?} elif >=1.21.2 {
     /*@Override
     public void renderImage(Font textRenderer, int x, int y, int width, int height, GuiGraphics context) {
         int scroll = TooltipScroll.INSTANCE.getScrollOffset();
@@ -127,6 +147,9 @@ public class ScrollableTooltipComponent implements ClientTooltipComponent {
         drawScrollbar(context, x, y);
     }
 
+    //? if >=26.1 {
+    /*private void drawScrollbar(GuiGraphicsExtractor context, int x, int y) {
+    *///?} else
     private void drawScrollbar(GuiGraphics context, int x, int y) {
         int maxScroll = maxScroll();
         if (maxScroll <= 0) return;

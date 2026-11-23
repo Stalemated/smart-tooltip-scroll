@@ -1,7 +1,6 @@
 package com.stalemated.sts.mixin.client;
 
 import com.stalemated.sts.state.TooltipContexts;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,8 +10,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
 
+    //? if >=26.1 {
+    /*@Inject(method = "extractRenderState", at = @At("HEAD"))
+    *///?} else
     @Inject(method = "render", at = @At("HEAD"))
-    private void smart_tooltip_scroll$clearTooltipContexts(GuiGraphics context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void smart_tooltip_scroll$clearTooltipContexts(CallbackInfo ci) {
         TooltipContexts.clear();
     }
 }

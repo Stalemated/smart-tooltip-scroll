@@ -3,13 +3,21 @@ package com.stalemated.sts.state;
 import com.stalemated.lib.util.state.SharedTooltipState;
 import com.stalemated.sts.config.SmartTooltipScrollConfigRegistry;
 import net.minecraft.client.gui.Font;
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
 import net.minecraft.client.gui.GuiGraphics;
+//?}
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 
 import java.util.List;
 
 public final class TooltipDraw {
+    //? if >=26.1 {
+    /*private static GuiGraphicsExtractor graphics;
+    *///?} else {
     private static GuiGraphics graphics;
+    //?}
     private static Font font;
     private static List<ClientTooltipComponent> titleComponents = List.of();
     private static List<ClientTooltipComponent> bodyComponents = List.of();
@@ -17,7 +25,11 @@ public final class TooltipDraw {
     private TooltipDraw() {
     }
 
+    //? if >=26.1 {
+    /*public static void begin(GuiGraphicsExtractor drawGraphics, Font drawFont) {
+    *///?} else {
     public static void begin(GuiGraphics drawGraphics, Font drawFont) {
+    //?}
         graphics = drawGraphics;
         font = drawFont;
     }
@@ -36,7 +48,15 @@ public final class TooltipDraw {
         else draw.run();
     }
 
+    public static void requestCustomDimensions() {
+        if (SmartTooltipScrollConfigRegistry.CONFIG.get().custom_tooltip_dimensions) SharedTooltipState.requestCustomDimensions();
+    }
+
+    //? if >=26.1 {
+    /*public static GuiGraphicsExtractor graphics() {
+    *///?} else {
     public static GuiGraphics graphics() {
+    //?}
         return graphics;
     }
 

@@ -7,7 +7,11 @@ import com.stalemated.sts.state.TooltipDraw;
 import com.stalemated.sts.util.FormattedCharSequences;
 import com.stalemated.sts.util.StsManagedTitle;
 import net.minecraft.client.gui.Font;
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
 import net.minecraft.client.gui.GuiGraphics;
+//?}
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -55,14 +59,18 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
     }
 
     @Override
-    //? if >=1.21.6 {
+    //? if >=26.1 {
+    /*public void extractText(GuiGraphicsExtractor graphics, Font textRenderer, int x, int y) {
+    *///?} elif >=1.21.6 {
     /*public void renderText(GuiGraphics graphics, Font textRenderer, int x, int y) {
     *///?} else {
     public void renderText(Font textRenderer, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource vertexConsumers) {
     //?}
         int textWidth = textRenderer.width(this.text);
         if (textWidth <= this.maxTitleWidth) {
-            //? if >=1.21.6 {
+            //? if >=26.1 {
+            /*graphics.text(textRenderer, this.text, x, y, -1, true);
+            *///?} elif >=1.21.6 {
             /*graphics.drawString(textRenderer, this.text, x, y, -1, true);
             *///?} else {
             textRenderer.drawInBatch(this.text, (float) x, (float) y, -1, true, matrix, vertexConsumers, Font.DisplayMode.NORMAL, 0, 15728880);
@@ -79,7 +87,11 @@ public class ScrollingTitleTooltipComponent extends ClientTextTooltip implements
         if (!TooltipStyles.drawsModelOffsetNatively()) startX += offset;
         int endX = x + this.maxTitleWidth;
 
-        //? if >=1.21.6 {
+        //? if >=26.1 {
+        /*graphics.enableScissor(startX, y, endX, y + HEIGHT);
+        graphics.text(textRenderer, this.text, x - scrollOffset, y, -1, true);
+        graphics.disableScissor();
+        *///?} elif >=1.21.6 {
         /*graphics.enableScissor(startX, y, endX, y + HEIGHT);
         graphics.drawString(textRenderer, this.text, x - scrollOffset, y, -1, true);
         graphics.disableScissor();
