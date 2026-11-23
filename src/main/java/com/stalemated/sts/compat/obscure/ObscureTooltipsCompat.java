@@ -8,6 +8,7 @@ import com.stalemated.sts.resize.overflow.TitleOverflowStrategyFactory;
 import com.stalemated.sts.scroll.TooltipScroll;
 import com.stalemated.sts.state.TooltipContexts;
 import com.stalemated.sts.state.TooltipDraw;
+import com.stalemated.sts.util.ClientTooltipComponents;
 import dev.obscuria.tooltips.client.component.HeaderComponent;
 import dev.obscuria.tooltips.client.component.SplitComponent;
 import dev.obscuria.tooltips.client.component.StackBuffer;
@@ -101,7 +102,7 @@ public class ObscureTooltipsCompat {
             List<ClientTooltipComponent> processedTitleList = TitleOverflowStrategyFactory.getStrategy().processComponentPhase(Collections.singletonList(titleComp), textRenderer, availableTextWidth);
             ClientTooltipComponent processedTitle = processedTitleList.isEmpty() ? titleComp : processedTitleList.get(0);
 
-            return new StsObscureHeaderComponent(header, processedTitle);
+            return new StsObscureHeaderComponent(header, processedTitle, textRenderer);
         }
         return headerComp;
     }
@@ -123,7 +124,7 @@ public class ObscureTooltipsCompat {
 
         List<ClientTooltipComponent> bodyRaw = new ArrayList<>(components.subList(1, components.size()));
 
-        List<ClientTooltipComponent> result = TooltipLayout.withScrollableBody(Collections.singletonList(processedHeader), bodyRaw, maxAllowedWidth, maxAllowedHeight, processedHeader.getHeight(), textRenderer);
+        List<ClientTooltipComponent> result = TooltipLayout.withScrollableBody(Collections.singletonList(processedHeader), bodyRaw, maxAllowedWidth, maxAllowedHeight, ClientTooltipComponents.height(processedHeader, textRenderer), textRenderer);
 
         int totalTooltipWidth = TooltipLayout.width(result, textRenderer);
         if (processedHeader instanceof StsObscureHeaderComponent stsHeader) {
@@ -160,7 +161,7 @@ public class ObscureTooltipsCompat {
             TooltipScroll.INSTANCE.track(Collections.emptyList(), textRenderer, 0);
             newRight = Collections.singletonList(processedHeader);
         } else {
-            newRight = TooltipLayout.withScrollableBody(Collections.singletonList(processedHeader), bodyRaw, rightAllowedWidth, maxAllowedHeight, processedHeader.getHeight(), textRenderer);
+            newRight = TooltipLayout.withScrollableBody(Collections.singletonList(processedHeader), bodyRaw, rightAllowedWidth, maxAllowedHeight, ClientTooltipComponents.height(processedHeader, textRenderer), textRenderer);
             int totalRightWidth = TooltipLayout.width(newRight, textRenderer);
 
             if (processedHeader instanceof StsObscureHeaderComponent stsHeader) {
