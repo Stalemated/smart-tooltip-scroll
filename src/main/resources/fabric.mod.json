@@ -20,9 +20,6 @@
             "com.stalemated.sts.SmartTooltipScrollClient"
         ]
     },
-    "mixins": [
-        "${id}.mixins.json"
-    ],
     "depends": {
         "fabricloader": ">=${fabric_loader}",
         "minecraft": "${minecraft}",

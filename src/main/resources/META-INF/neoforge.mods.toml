@@ -14,36 +14,32 @@ ${description}
 ${icon_key} = "assets/${id}/icon.png"
 displayURL = "${sources}"
 
-[[mixins]]
-config = "${id}.mixins.json"
-
-[[mixins]]
-config = "${id}-neoforge.mixins.json"
+${mixins}
 
 [[dependencies.${id}]]
 modId = "neoforge"
 type = "required"
 versionRange = "${neoforge}"
 ordering = "NONE"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "minecraft"
 type = "required"
 versionRange = "${minecraft}"
 ordering = "NONE"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "s_lib"
 type = "required"
 versionRange = "[${slib},)"
 ordering = "AFTER"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "yet_another_config_lib_v3"
 type = "optional"
 versionRange = "[3.6.2,)"
 ordering = "AFTER"
-side = "CLIENT"
+side = "${dependency_side}"

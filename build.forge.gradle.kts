@@ -17,7 +17,7 @@ plugins {
 }
 
 val modId = property("mod.id") as String
-val mixinConfigs = listOf("$modId.mixins.json", "$modId-forge.mixins.json")
+val mixinConfigs = mixinConfigs(modId, "forge")
 val compatMods = listOf("legendary_tooltips", "iceberg", "prism", "emi", "tooltip_overhaul", "obscure_tooltips", "spell_engine")
 
 repositories {
@@ -101,7 +101,7 @@ publishMods {
 
 tasks {
     processResources {
-        exclude("fabric.mod.json", "META-INF/neoforge.mods.toml", "*-neoforge.mixins.json")
+        exclude("fabric.mod.json", "META-INF/neoforge.mods.toml")
 
         val mixinConfigFiles = mixinConfigs.map { destinationDir.resolve(it) }
         val refmap = "$modId.refmap.json"
@@ -114,7 +114,7 @@ tasks {
     }
 
     named<Jar>("jar") {
-        manifest.attributes("MixinConfigs" to mixinConfigs.joinToString(","))
+        if (mixinConfigs.isNotEmpty()) manifest.attributes("MixinConfigs" to mixinConfigs.joinToString(","))
     }
 
     named("createMinecraftArtifacts") {

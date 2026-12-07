@@ -1,3 +1,6 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
 plugins {
     id("dev.kikugie.loom-back-compat")
     id("mod-conventions")
@@ -6,6 +9,8 @@ plugins {
     id("dev-mods")
     id("compat-mods")
 }
+
+val mixinConfigs = mixinConfigs(property("mod.id") as String, "fabric")
 
 val compatMods = listOf(
     "legendary_tooltips", "iceberg", "prism", "forge_config_api_port", "emi", "tooltip_overhaul",
@@ -64,7 +69,14 @@ publishMods {
 
 tasks {
     processResources {
-        exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta", "*-forge.mixins.json", "*-neoforge.mixins.json")
+        exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta")
+
+        val fabricModJson = destinationDir.resolve("fabric.mod.json")
+        val declaredMixins = mixinConfigs
+        doLast {
+            val metadata = JsonSlurper().parse(fabricModJson) as Map<*, *>
+            fabricModJson.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(metadata + ("mixins" to declaredMixins))))
+        }
     }
 
     named<Copy>("buildAndCollect") {
