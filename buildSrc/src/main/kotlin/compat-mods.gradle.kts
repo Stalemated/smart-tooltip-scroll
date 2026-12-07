@@ -31,3 +31,37 @@ if (absentPackages.isNotEmpty()) {
         }
     }
 }
+
+val loader = sc.current.project.substringAfter('-')
+val minimumCompatVersions = sc.properties.rawOrNull("min_compat")?.asMap().orEmpty().keys
+    .associateWith { mod -> sc.properties.get<String>("min_compat.$mod") }
+val optionalDependencyFlags = mapOf("forge" to "mandatory = false", "neoforge" to "type = \"optional\"")
+
+if (minimumCompatVersions.isNotEmpty()) {
+    tasks.processResources {
+        val fabricMetadata = destinationDir.resolve("fabric.mod.json")
+        val tomlMetadata = listOf("META-INF/neoforge.mods.toml", "META-INF/mods.toml").map { destinationDir.resolve(it) }
+        val isFabric = loader == "fabric"
+        val breaks = minimumCompatVersions.mapValues { (_, version) -> "<$version" }
+        val optionalDependencyFlag = if (isFabric) "" else requireNotNull(optionalDependencyFlags[loader]) {
+            "min_compat needs a loader in ${optionalDependencyFlags.keys + "fabric"}, got '$loader'"
+        }
+        val dependencySide = modSides(sc.properties.get<String>("mod.environment")).dependencySide
+        val optionalDependencies = minimumCompatVersions.entries.joinToString("") { (mod, version) ->
+            "\n[[dependencies.$modId]]\nmodId = \"$mod\"\n$optionalDependencyFlag\nversionRange = \"[$version,)\"\nordering = \"NONE\"\nside = \"$dependencySide\"\n"
+        }
+        inputs.property("minimumCompatVersions", minimumCompatVersions)
+        doLast {
+            if (isFabric) {
+                val metadata = JsonSlurper().parse(fabricMetadata) as Map<*, *>
+                fabricMetadata.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(metadata + ("breaks" to breaks))))
+                return@doLast
+            }
+
+            val modsToml = requireNotNull(tomlMetadata.firstOrNull { it.exists() }) {
+                "min_compat needs a mods.toml or neoforge.mods.toml in ${tomlMetadata.first().parentFile}, found neither"
+            }
+            modsToml.appendText(optionalDependencies)
+        }
+    }
+}
