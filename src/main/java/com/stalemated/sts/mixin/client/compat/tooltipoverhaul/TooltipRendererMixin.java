@@ -45,12 +45,12 @@ public abstract class TooltipRendererMixin {
         TooltipOverhaulDraw.ensureContext(this.context);
     }
 
-    @Inject(method = "render", at = @At("TAIL"))
+    @Inject(method = "render", at = @At("RETURN"))
     private void smart_tooltip_scroll$endRender(CallbackInfoReturnable<Boolean> cir) {
         TooltipOverhaulDraw.clearContext();
     }
 
-    @Inject(method = "renderOut", at = @At("TAIL"))
+    @Inject(method = "renderOut", at = @At("RETURN"))
     private void smart_tooltip_scroll$endRenderOut(float progress, CallbackInfo ci) {
         TooltipOverhaulDraw.clearContext();
     }

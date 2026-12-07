@@ -41,6 +41,14 @@ public abstract class DrawContextMixin {
     private static final String DRAW_TOOLTIP = "renderTooltipInternal";
     //?}
 
+    //? if >=1.21.11 && fabric {
+    /*@Unique
+    private static final int AFTER_TOOLTIP_MODS = 1100;
+    *///?}
+
+    //? if >=1.21.11 && fabric {
+    /*@Inject(method = DRAW_TOOLTIP, at = @At("HEAD"), order = AFTER_TOOLTIP_MODS)
+    *///?} else
     @Inject(method = DRAW_TOOLTIP, at = @At("HEAD"))
     private void smart_tooltip_scroll$beginDraw(CallbackInfo ci, @Local(argsOnly = true) Font font) {
         //? if >=26.1 {
@@ -49,19 +57,27 @@ public abstract class DrawContextMixin {
         VanillaTooltip.beginDraw((GuiGraphics) (Object) this, font);
     }
 
-    //? if >=26.3 {
+    //? if >=26.3 && fabric {
+    /*@Inject(method = DRAW_TOOLTIP, at = @At("HEAD"), order = AFTER_TOOLTIP_MODS)
+    private void smart_tooltip_scroll$readTitleGap(CallbackInfo ci, @Local(argsOnly = true) boolean extraSpaceAfterFirstLine) {
+        TooltipDraw.setTitleGap(extraSpaceAfterFirstLine);
+    }
+    *///?} elif >=26.3 {
     /*@Inject(method = DRAW_TOOLTIP, at = @At("HEAD"))
     private void smart_tooltip_scroll$readTitleGap(CallbackInfo ci, @Local(argsOnly = true) boolean extraSpaceAfterFirstLine) {
         TooltipDraw.setTitleGap(extraSpaceAfterFirstLine);
     }
     *///?}
 
+    //? if >=1.21.11 && fabric {
+    /*@ModifyVariable(method = DRAW_TOOLTIP, at = @At("HEAD"), argsOnly = true, order = AFTER_TOOLTIP_MODS)
+    *///?} else
     @ModifyVariable(method = DRAW_TOOLTIP, at = @At("HEAD"), argsOnly = true)
     private List<ClientTooltipComponent> smart_tooltip_scroll$layOut(List<ClientTooltipComponent> list) {
         return VanillaTooltip.layOut(list);
     }
 
-    @Inject(method = DRAW_TOOLTIP, at = @At("TAIL"))
+    @Inject(method = DRAW_TOOLTIP, at = @At("RETURN"))
     private void smart_tooltip_scroll$endDraw(CallbackInfo ci) {
         TooltipDraw.end();
     }
