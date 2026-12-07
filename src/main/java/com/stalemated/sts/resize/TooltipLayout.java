@@ -77,7 +77,7 @@ public final class TooltipLayout {
         List<ClientTooltipComponent> body = TooltipWrap.wrapComponents(rawBody, maxWidth, font, false);
         List<ClientTooltipComponent> laidOut = new ArrayList<>(title);
 
-        if (titleHeight + height(body, font) > maxHeight) {
+        if (titleHeight + height(body, font, title.size()) > maxHeight) {
             body = TooltipWrap.wrapComponents(rawBody, maxWidth - ScrollableTooltipComponent.SCROLLBAR_WIDTH, font, false);
             int visibleHeight = Math.max(maxHeight - titleHeight, TooltipBounds.MIN_HEIGHT);
             ScrollableTooltipComponent scrollableBody = new ScrollableTooltipComponent(body, title, visibleHeight, maxWidth, font);
@@ -92,9 +92,13 @@ public final class TooltipLayout {
     }
 
     public static int height(List<ClientTooltipComponent> components, Font font) {
+        return height(components, font, 0);
+    }
+
+    static int height(List<ClientTooltipComponent> components, Font font, int firstLine) {
         int height = 0;
         for (int i = 0; i < components.size(); i++) {
-            height += ClientTooltipComponents.height(components.get(i), font) + lineGap(i);
+            height += ClientTooltipComponents.height(components.get(i), font) + lineGap(firstLine + i);
         }
         return height;
     }
