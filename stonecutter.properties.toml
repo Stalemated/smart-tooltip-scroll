@@ -16,7 +16,7 @@ deps.jupiter = "6.1.3"
 deps.slf4j = "2.0.7"
 deps.log4j = "2.19.0"
 
-deps.slib = "4.1.0.5"
+deps.slib = "4.1.0"
 deps.jankson = "1.2.3"
 
 publish.modrinth_id = "ZdbrmhGV"
@@ -25,6 +25,7 @@ publish.type = "stable"
 publish.modrinth_environment = "client_only"
 publish.requires = ["s-lib"]
 publish.optional = ["yacl"]
+publish.nodes = ["1.20.1-fabric", "1.20.1-forge", "1.21.1-fabric", "1.21.1-neoforge"]
 
 dev.legendary_tooltips = true
 dev.iceberg = true
@@ -59,7 +60,7 @@ deps.necronomicon = "maven.modrinth:necronomicon:1.6.0+1.20.1-fabric"
 deps.obscure_tooltips = "curse.maven:obscure-tooltips-715660:7568505"
 deps.fragmentum = "dev.obscuria:fragmentum-api:1.20.1-1.1.0"
 deps.spell_engine = "maven.modrinth:spell-engine:0.15.12+1.20.1"
-deps.cta = "com.stalemated.cta:custom_tooltip_api-fabric:5.3.0.1+1.20.1"
+deps.cta = "com.stalemated.cta:custom_tooltip_api-fabric:6.0.0+1.20.1"
 deps.fragmentum_mod = "maven.modrinth:fragmentum:ZAzQplZj"
 deps.cloth_config = "maven.modrinth:cloth-config:11.1.136+fabric"
 deps.player_animator = "maven.modrinth:playeranimator:1.0.2-rc1+1.20-fabric"
@@ -79,7 +80,8 @@ runtime.spell_engine_latest = ["spell_engine_latest", "spell_power_latest", "pla
 runtime.cta = ["cta"]
 
 [forge."1.20.1"]
-mod.mc_compat = "[1.20, 1.20.1]"
+mod.mc_releases = ["1.20.1"]
+mod.mc_compat = "[1.20.1]"
 deps.forge_loader = "1.20.1-47.4.10"
 deps.mixinextras = "0.5.5"
 deps.legendary_tooltips = "curse.maven:legendary-tooltips-532127:4662781"
@@ -93,7 +95,7 @@ deps.tierify = "curse.maven:tierify-974356:5803071"
 deps.obscure_tooltips = "maven.modrinth:obscure-tooltips:sFFZXXl8"
 deps.fragmentum = "dev.obscuria:fragmentum-api:1.20.1-1.1.0"
 deps.spell_engine = "maven.modrinth:spell-engine:1.10.10+1.20.1-forge"
-deps.cta = "com.stalemated.cta:custom_tooltip_api-forge:5.3.0.1+1.20.1"
+deps.cta = "com.stalemated.cta:custom_tooltip_api-forge:6.0.0+1.20.1"
 deps.puffish_skills = "maven.modrinth:skills:eLDXb816"
 deps.fragmentum_mod = "maven.modrinth:fragmentum:1nysmgB4"
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
@@ -184,12 +186,14 @@ deps.spell_power = "maven.modrinth:spell-power:IyVyrKj8"
 deps.player_animator = "maven.modrinth:playeranimator:CkedfDp3"
 deps.cloth_config = "maven.modrinth:cloth-config:HpMb5wGb"
 deps.mixinextras_fabric = "io.github.llamalad7:mixinextras-fabric:0.5.5"
+deps.cta = "com.stalemated.cta:custom_tooltip_api-fabric:6.0.0+1.21-1.21.1"
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
 runtime.iceberg = ["iceberg"]
 runtime.emi = ["emi"]
 runtime.tooltip_overhaul = ["tooltip_overhaul"]
 runtime.puffish_skills = ["puffish_skills"]
 runtime.spell_engine = ["spell_engine", "spell_power", "player_animator", "cloth_config", "mixinextras_fabric"]
+runtime.cta = ["cta"]
 
 [neoforge."1.21.1"]
 mod.mc_compat = "[1.21, 1.21.1]"
@@ -208,6 +212,7 @@ deps.spell_engine = "maven.modrinth:spell-engine:IYoY9AHA"
 deps.spell_power = "maven.modrinth:spell-power:RFCD8Aio"
 deps.player_animator = "maven.modrinth:playeranimator:HJZB6bmA"
 deps.cloth_config = "maven.modrinth:cloth-config:izKINKFg"
+deps.cta = "com.stalemated.cta:custom_tooltip_api-neoforge:6.0.0+1.21-1.21.1"
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
 runtime.iceberg = ["iceberg"]
 runtime.emi = ["emi"]
@@ -215,6 +220,7 @@ runtime.tooltip_overhaul = ["tooltip_overhaul"]
 runtime.puffish_skills = ["puffish_skills"]
 runtime.obscure_tooltips = ["obscure_tooltips", "fragmentum"]
 runtime.spell_engine = ["spell_engine", "spell_power", "player_animator", "cloth_config"]
+runtime.cta = ["cta"]
 
 
 ["1.21.4"]

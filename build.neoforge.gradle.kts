@@ -29,6 +29,10 @@ repositories {
         forRepository { maven("https://raw.githubusercontent.com/ObscuriaLithium/modding/main/maven/") { name = "Obscuria" } }
         filter { includeGroup("dev.obscuria") }
     }
+    exclusiveContent {
+        forRepository { mavenLocal() }
+        filter { includeGroup("com.stalemated.cta") }
+    }
 }
 
 dependencies {
