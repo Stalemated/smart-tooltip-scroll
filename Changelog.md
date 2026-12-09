@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.0.0
+
+**STS moves to S-Lib 4, and the 1.21.1 version catches up with everything added in 2.x!**
+
+### Changes
+- This is the first update since 1.1.1 on 1.21, so it brings everything added in 2.x: title centering, the scroll easing styles, `lines_per_scroll`, the title scroll speed and pause, the bypass key, and compat with Tooltip Overhaul, Obscure Tooltips, Spell Engine, and Pufferfish's Skills
+- STS now needs S-Lib 4.1.0 or newer
+- On Forge, STS now needs Forge 47.3.6 or newer
+- Tooltip Overhaul older than 2.1.0, and Iceberg older than 1.3.0 on Minecraft 1.21 and 1.21.1, are now marked as incompatible
+
+### Fixes
+- Tooltip scroll not resetting when the same item's tooltip gets more or fewer lines (for example when holding Shift or pressing F3+H)
+- Crash when the game window is tiny
+- Crash with Tooltip Overhaul 2.0+ when STS measured a tooltip before Tooltip Overhaul had finished setting it up
+- Spell Engine tooltips getting resized with `custom_tooltip_dimensions` turned off
+- Very long item names hiding the body of a Tooltip Overhaul tooltip
+- Long or wrapped titles overlapping the rest of the tooltip with Tooltip Overhaul 2.1
+- the scrollbar of Tooltip Overhaul tooltips sitting away from the right edge when the rarity text is wider than the max width
+- Changing the system clock no longer makes the scroll animation jump
+
 ## 2.4.0+1.20.1
 
 ### General Changes
