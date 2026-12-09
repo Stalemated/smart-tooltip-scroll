@@ -1,6 +1,8 @@
 package com.stalemated.sts.mixin.client.compat.tierify;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.stalemated.lib.mixin.RequiresMod;
 import com.stalemated.sts.compat.tierify.TierifyCompat;
 import draylar.tiered.api.BorderTemplate;
@@ -38,13 +40,10 @@ public abstract class TieredTooltipMixin {
         return TierifyCompat.centersName(tierifyCentersName);
     }
 
-    //? if fabric {
-    @Inject(method = "renderTooltipBackground", at = @At("HEAD"), order = 900)
-    //?} else {
-    /*@Inject(method = "renderTooltipBackground", at = @At("HEAD"))
-    *///?}
-    private static void smart_tooltip_scroll$recordBackground(GuiGraphics context, int x, int y, int width, int height, int z, int backgroundColor, int colorStart, int colorEnd, CallbackInfo ci) {
+    @WrapOperation(method = "renderTieredTooltipFromComponents", at = @At(value = "INVOKE", target = "Lelocindev/tierify/util/TieredTooltip;renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIIIIII)V"))
+    private static void smart_tooltip_scroll$recordBackground(GuiGraphics context, int x, int y, int width, int height, int z, int backgroundColor, int colorStart, int colorEnd, Operation<Void> original) {
         TierifyCompat.recordBackground(x, y, width);
+        original.call(context, x, y, width, height, z, backgroundColor, colorStart, colorEnd);
     }
 
     //? if fabric {
