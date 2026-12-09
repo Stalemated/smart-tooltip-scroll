@@ -1,6 +1,9 @@
 package com.stalemated.sts.mixin.client.compat.tooltipoverhaul;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.stalemated.lib.mixin.RequiresMod;
 import com.stalemated.sts.compat.tooltipoverhaul.TooltipOverhaulCompat;
 import com.stalemated.sts.compat.tooltipoverhaul.TooltipOverhaulLayoutFixer;
@@ -33,6 +36,16 @@ public abstract class TooltipRendererMixin {
     @ModifyExpressionValue(method = "init", at = @At(value = "INVOKE", target = "Ldev/xylonity/tooltipoverhaul/client/layout/TooltipSizeCalculator;calculate()Lnet/minecraft/world/phys/Vec2;"))
     private Vec2 smart_tooltip_scroll$fixBoxSize(Vec2 size) {
         return TooltipOverhaulLayoutFixer.fixBoxSize(size, this.context);
+    }
+
+    @WrapOperation(method = "init", at = @At(value = "INVOKE", target = "Ldev/xylonity/tooltipoverhaul/client/render/TooltipContext;setTooltipSize(Lnet/minecraft/world/phys/Vec2;)V"))
+    private void smart_tooltip_scroll$keepUncappedSize(TooltipContext context, Vec2 tooltipSize, Operation<Void> original, @Local(ordinal = 0) Vec2 uncappedSize) {
+        original.call(context, TooltipOverhaulLayoutFixer.uncappedSize(tooltipSize, uncappedSize));
+    }
+
+    @ModifyExpressionValue(method = "init", at = @At(value = "INVOKE", target = "Ldev/xylonity/tooltipoverhaul/client/layout/TooltipPositionCalculator;calculate()Lnet/minecraft/world/phys/Vec2;"))
+    private Vec2 smart_tooltip_scroll$keepBottomOnScreen(Vec2 position) {
+        return TooltipOverhaulLayoutFixer.keepBottomOnScreen(position, this.context);
     }
 
     @Inject(method = "render", at = @At("HEAD"))

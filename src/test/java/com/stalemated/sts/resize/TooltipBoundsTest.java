@@ -32,6 +32,19 @@ class TooltipBoundsTest {
     }
 
     @Test
+    void aTooltipTallerThanTheScreenGrowsUpwardAndKeepsItsBottomOnScreen() {
+        int top = TooltipBounds.topKeepingBottomOnScreen(2, 300, 2, 240);
+
+        assertEquals(-62, top);
+        assertEquals(240 - 2, top + 300);
+    }
+
+    @Test
+    void aTooltipThatFitsOnScreenKeepsItsTop() {
+        assertEquals(50, TooltipBounds.topKeepingBottomOnScreen(50, 100, 2, 240));
+    }
+
+    @Test
     void aWidthOfZeroPercentIsRejected() {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> TooltipBounds.forWindow(400, 300, 0, 50));
 

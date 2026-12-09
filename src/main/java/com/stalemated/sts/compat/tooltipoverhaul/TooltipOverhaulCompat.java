@@ -3,7 +3,6 @@ package com.stalemated.sts.compat.tooltipoverhaul;
 import com.stalemated.lib.util.state.SharedTooltipState;
 import com.stalemated.sts.config.SmartTooltipScrollConfigRegistry;
 import com.stalemated.sts.resize.TooltipLayout;
-import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
 import com.stalemated.sts.state.TooltipContexts;
 import com.stalemated.sts.mixin.client.compat.tooltipoverhaul.TooltipContextAccessor;
 import com.stalemated.sts.state.TooltipContext;
@@ -43,16 +42,8 @@ public class TooltipOverhaulCompat {
                 stsCtx = new TooltipContext(stack);
             }
 
-            List<ClientTooltipComponent> processed = TooltipLayout.apply(componentsListRaw, stsCtx, (pinned, font) -> {
-                if (pinned.isEmpty()) return 0;
+            List<ClientTooltipComponent> processed = TooltipLayout.apply(componentsListRaw, stsCtx, (pinned, font) -> TooltipOverhaulLayoutFixer.boxHeightWithoutBody(context, pinned, font));
 
-                if (pinned.get(0) instanceof WrappedTitleTooltipComponent wrapped) {
-                    TooltipOverhaulLayoutMetrics metrics = TooltipOverhaulLayoutMetrics.calculate(context, wrapped);
-                    return metrics.getTargetDividerY();
-                }
-                return TooltipLayout.height(pinned, font);
-            });
-            
             ((TooltipContextAccessor) context).smart_tooltip_scroll$setComponents(processed);
 
             TooltipOverhaulDraw.setStsActive(true);

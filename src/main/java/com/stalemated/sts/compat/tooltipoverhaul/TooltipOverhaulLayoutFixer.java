@@ -2,15 +2,22 @@ package com.stalemated.sts.compat.tooltipoverhaul;
 
 import dev.xylonity.tooltipoverhaul.client.frame.CustomFrameData;
 import dev.xylonity.tooltipoverhaul.client.frame.CustomFrameManager;
+import dev.xylonity.tooltipoverhaul.client.layer.ITooltipLayer;
+import dev.xylonity.tooltipoverhaul.client.layer.impl.PreviewBackgroundLayer;
+import dev.xylonity.tooltipoverhaul.client.layout.TooltipLayout;
 import dev.xylonity.tooltipoverhaul.client.render.TooltipContext;
 import dev.xylonity.tooltipoverhaul.client.util.Constants;
 import dev.xylonity.tooltipoverhaul.client.util.RenderUtils;
 import dev.xylonity.tooltipoverhaul.client.util.TextUtils;
 import dev.xylonity.tooltipoverhaul.config.TooltipsConfig;
+import com.stalemated.sts.mixin.client.compat.tooltipoverhaul.TooltipContextAccessor;
+import com.stalemated.sts.resize.TooltipBounds;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
+import com.stalemated.sts.scroll.components.ScrollableTooltipComponent;
 import com.stalemated.sts.state.TooltipContexts;
 import com.stalemated.sts.util.ClientTooltipComponents;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.Font;
@@ -24,6 +31,7 @@ import static com.stalemated.sts.scroll.ScrollState.PIXELS_PER_LINE;
 public class TooltipOverhaulLayoutFixer {
     private static final int DEFAULT_ICON_SIZE = 22;
     private static final int ICON_TITLE_SEPARATION = 3;
+    private static final int BODY_OVERHANG = 2;
 
     public static Optional<WrappedTitleTooltipComponent> getWrappedTitle(TooltipContext context) {
         if (context == null || !context.hasIcon()) return Optional.empty();
@@ -127,13 +135,63 @@ public class TooltipOverhaulLayoutFixer {
 
     private static float fixBoxHeight(float originalHeight, TooltipContext context) {
         if (!TooltipOverhaulDraw.isHandlingTOTooltip()) return originalHeight;
-        
-        return getWrappedTitle(context).map(wrapped -> {
+
+        float height = getWrappedTitle(context).map(wrapped -> {
             TooltipOverhaulLayoutMetrics metrics = TooltipOverhaulLayoutMetrics.calculate(context, wrapped);
 
             int allocatedTop = ClientTooltipComponents.height(wrapped, context.getFont()) + (metrics.originalIconSize() - PIXELS_PER_LINE);
             int error = allocatedTop - metrics.getTargetDividerY();
             return originalHeight - error;
         }).orElse(originalHeight);
+        return endsWithScrollBody(context) ? height + BODY_OVERHANG : height;
+    }
+
+    private static boolean endsWithScrollBody(TooltipContext context) {
+        List<ClientTooltipComponent> components = context.getComponents();
+        return !components.isEmpty() && components.get(components.size() - 1) instanceof ScrollableTooltipComponent;
+    }
+
+    public static int boxHeightWithoutBody(TooltipContext context, List<ClientTooltipComponent> title, Font font) {
+        if (title.isEmpty()) return 0;
+
+        List<ClientTooltipComponent> components = context.getComponents();
+        ClientTooltipComponent bodyStandIn = title.get(title.size() - 1);
+        List<ClientTooltipComponent> titleAndBody = new ArrayList<>(title);
+        titleAndBody.add(bodyStandIn);
+
+        TooltipContextAccessor accessor = (TooltipContextAccessor) context;
+        accessor.smart_tooltip_scroll$setComponents(titleAndBody);
+        float boxHeight = fixBoxHeight(context.getSizeCalculator().calculate().y, context);
+        accessor.smart_tooltip_scroll$setComponents(components);
+
+        return (int) boxHeight - ClientTooltipComponents.height(bodyStandIn, font) + BODY_OVERHANG;
+    }
+
+    public static Vec2 uncappedSize(Vec2 cappedSize, Vec2 uncappedSize) {
+        return TooltipOverhaulDraw.isStsActive() ? uncappedSize : cappedSize;
+    }
+
+    public static Vec2 keepBottomOnScreen(Vec2 position, TooltipContext context) {
+        if (!TooltipOverhaulDraw.isStsActive() || !context.isMainTooltip()) return position;
+
+        int top = (int) position.y;
+        int liftedTop = TooltipBounds.topKeepingBottomOnScreen(top, (int) context.getTooltipSize().y, context.getPaddingY(), context.getScreenHeight());
+        return liftedTop == top ? position : new Vec2(position.x, liftedTop);
+    }
+
+    public static void renderKeepingPreviewOnScreen(ITooltipLayer layer, TooltipContext context, Runnable render) {
+        Vec2 position = context.getTooltipPosition();
+        boolean previewLeavesScreen = layer instanceof PreviewBackgroundLayer
+                && context.getLayoutStyle() != TooltipLayout.Style.FLOATING
+                && TooltipOverhaulDraw.isStsActive()
+                && position.y < context.getPaddingY();
+        if (!previewLeavesScreen) {
+            render.run();
+            return;
+        }
+
+        context.setTooltipPosition(new Vec2(position.x, context.getPaddingY()));
+        render.run();
+        context.setTooltipPosition(position);
     }
 }

@@ -23,6 +23,11 @@ public record TooltipBounds(int maxWidth, int maxHeight) {
         return new TooltipBounds(maxSide(scaledWidth, widthPercent, PADDING_X, MIN_WIDTH), maxSide(scaledHeight, heightPercent, PADDING_Y, MIN_HEIGHT));
     }
 
+    public static int topKeepingBottomOnScreen(int clampedTop, int height, int margin, int screenHeight) {
+        int overflow = height + 2 * margin - screenHeight;
+        return overflow > 0 ? clampedTop - overflow : clampedTop;
+    }
+
     private static void requirePercentage(String option, int percent) {
         if (percent < 1 || percent > 100) throw new IllegalArgumentException(option + " must be 1-100, got " + percent);
     }
