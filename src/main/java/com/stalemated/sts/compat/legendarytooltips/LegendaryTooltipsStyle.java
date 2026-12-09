@@ -67,7 +67,7 @@ public final class LegendaryTooltipsStyle implements TooltipStyle {
 
     @Override
     public boolean titleReservesModelWidth(TitleOverflowMode mode) {
-        return next.titleReservesModelWidth(mode);
+        return mode == TitleOverflowMode.WRAP && next.titleReservesModelWidth(mode);
     }
 
     @Override
