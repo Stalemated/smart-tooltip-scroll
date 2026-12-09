@@ -41,12 +41,12 @@ public abstract class DrawContextMixin {
     private static final String DRAW_TOOLTIP = "renderTooltipInternal";
     //?}
 
-    //? if >=1.21.11 && fabric {
+    //? if (>=1.21.11 && fabric) || (tooltip_overhaul && >=1.21) {
     /*@Unique
     private static final int AFTER_TOOLTIP_MODS = 1100;
     *///?}
 
-    //? if >=1.21.11 && fabric {
+    //? if (>=1.21.11 && fabric) || (tooltip_overhaul && >=1.21) {
     /*@Inject(method = DRAW_TOOLTIP, at = @At("HEAD"), order = AFTER_TOOLTIP_MODS)
     *///?} else
     @Inject(method = DRAW_TOOLTIP, at = @At("HEAD"))
@@ -69,7 +69,7 @@ public abstract class DrawContextMixin {
     }
     *///?}
 
-    //? if >=1.21.11 && fabric {
+    //? if (>=1.21.11 && fabric) || (tooltip_overhaul && >=1.21) {
     /*@ModifyVariable(method = DRAW_TOOLTIP, at = @At("HEAD"), argsOnly = true, order = AFTER_TOOLTIP_MODS)
     *///?} else
     @ModifyVariable(method = DRAW_TOOLTIP, at = @At("HEAD"), argsOnly = true)

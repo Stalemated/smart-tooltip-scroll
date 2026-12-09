@@ -12,39 +12,22 @@ import dev.xylonity.tooltipoverhaul.client.util.TextUtils;
 import dev.xylonity.tooltipoverhaul.config.TooltipsConfig;
 import com.stalemated.sts.mixin.client.compat.tooltipoverhaul.TooltipContextAccessor;
 import com.stalemated.sts.resize.TooltipBounds;
-import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
 import com.stalemated.sts.scroll.components.ScrollableTooltipComponent;
 import com.stalemated.sts.state.TooltipContexts;
 import com.stalemated.sts.util.ClientTooltipComponents;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
 
-import static com.stalemated.sts.scroll.ScrollState.PIXELS_PER_LINE;
-
 public class TooltipOverhaulLayoutFixer {
     private static final int DEFAULT_ICON_SIZE = 22;
     private static final int ICON_TITLE_SEPARATION = 3;
     private static final int BODY_OVERHANG = 2;
-
-    public static Optional<WrappedTitleTooltipComponent> getWrappedTitle(TooltipContext context) {
-        if (context == null || !context.hasIcon()) return Optional.empty();
-        
-        List<ClientTooltipComponent> components = context.getComponents();
-        if (components == null || components.isEmpty()) return Optional.empty();
-        
-        ClientTooltipComponent first = components.get(0);
-        if (first instanceof WrappedTitleTooltipComponent wrapped) {
-            return Optional.of(wrapped);
-        }
-        return Optional.empty();
-    }
 
     public static int getIconOffset() {
         TooltipContext context = TooltipOverhaulDraw.getCurrentTOContext();
@@ -79,71 +62,14 @@ public class TooltipOverhaulLayoutFixer {
         return 0;
     }
 
-    public static Vec2 adjustDividerLineY(Vec2 position) {
-        if (!TooltipOverhaulDraw.isHandlingTOTooltip()) return position;
-
-        TooltipContext context = TooltipOverhaulDraw.getCurrentTOContext();
-
-        return getWrappedTitle(context).map(wrapped -> {
-            TooltipOverhaulLayoutMetrics metrics = TooltipOverhaulLayoutMetrics.calculate(context, wrapped);
-
-            if (metrics.requiredDividerY() > metrics.defaultDividerY()) {
-                float newY = position.y + (metrics.requiredDividerY() - metrics.defaultDividerY());
-                return new Vec2(position.x, newY);
-            }
-            return position;
-        }).orElse(position);
-    }
-
-    public static int titleTextY(ClientTooltipComponent title, int y) {
-        return y + getTitleYAdjustment(TooltipOverhaulDraw.getCurrentTOContext(), title);
-    }
-
-    private static int getTitleYAdjustment(TooltipContext context, ClientTooltipComponent instance) {
-        if (context == null) return 0;
-
-        if (instance instanceof WrappedTitleTooltipComponent wrapped) {
-            if (context.hasIcon() && RenderUtils.hasRating(context)) {
-                return titleOverflowHeight(wrapped, context.getFont());
-            }
-        }
-        return 0;
-    }
-
-    public static int adjustDrawStringY(int y) {
-        TooltipContext context = TooltipOverhaulDraw.getCurrentTOContext();
-        return y + getWrappedTitle(context)
-                .map(wrapped -> titleOverflowHeight(wrapped, context.getFont()))
-                .orElse(0);
-    }
-
-    private static int titleOverflowHeight(WrappedTitleTooltipComponent wrapped, Font font) {
-        return ClientTooltipComponents.height(wrapped, font) - wrapped.getFirstLineHeight(font);
-    }
-
-    public static int fixIconTitleSeparation(TooltipContext context, int separation) {
-        return getWrappedTitle(context).map(wrapped -> {
-            TooltipOverhaulLayoutMetrics metrics = TooltipOverhaulLayoutMetrics.calculate(context, wrapped);
-            return metrics.getTargetDividerY() - metrics.currentYAdded();
-        }).orElse(separation);
-    }
-
     public static Vec2 fixBoxSize(Vec2 size, TooltipContext context) {
         float height = fixBoxHeight(size.y, context);
         return height == size.y ? size : new Vec2(size.x, height);
     }
 
     private static float fixBoxHeight(float originalHeight, TooltipContext context) {
-        if (!TooltipOverhaulDraw.isHandlingTOTooltip()) return originalHeight;
-
-        float height = getWrappedTitle(context).map(wrapped -> {
-            TooltipOverhaulLayoutMetrics metrics = TooltipOverhaulLayoutMetrics.calculate(context, wrapped);
-
-            int allocatedTop = ClientTooltipComponents.height(wrapped, context.getFont()) + (metrics.originalIconSize() - PIXELS_PER_LINE);
-            int error = allocatedTop - metrics.getTargetDividerY();
-            return originalHeight - error;
-        }).orElse(originalHeight);
-        return endsWithScrollBody(context) ? height + BODY_OVERHANG : height;
+        if (!TooltipOverhaulDraw.isHandlingTOTooltip() || !endsWithScrollBody(context)) return originalHeight;
+        return originalHeight + BODY_OVERHANG;
     }
 
     private static boolean endsWithScrollBody(TooltipContext context) {

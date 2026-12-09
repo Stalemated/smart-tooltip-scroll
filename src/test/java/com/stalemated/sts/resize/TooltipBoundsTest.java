@@ -50,4 +50,14 @@ class TooltipBoundsTest {
 
         assertEquals("max_width_percentage must be 1-100, got 0", error.getMessage());
     }
+
+    @Test
+    void aTooltipWidensToFitContentItCannotShorten() {
+        assertEquals(new TooltipBounds(73, 148), new TooltipBounds(64, 148).fitting(73));
+    }
+
+    @Test
+    void narrowerUnshortenableContentKeepsTheMaxWidth() {
+        assertEquals(new TooltipBounds(196, 148), new TooltipBounds(196, 148).fitting(73));
+    }
 }

@@ -18,8 +18,6 @@
     "compat.tooltipoverhaul.TooltipRendererMixin",
     "compat.tooltipoverhaul.TooltipScrollStateMixin",
     "compat.tooltipoverhaul.TooltipAnimatorMixin",
-    "compat.tooltipoverhaul.DefaultTextMixin",
-    "compat.tooltipoverhaul.DividerLineMixin",
     "compat.tooltipoverhaul.PositionUtilsMixin"
   ],
   "injectors": {

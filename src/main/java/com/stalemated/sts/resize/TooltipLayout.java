@@ -32,9 +32,7 @@ public final class TooltipLayout {
 
         TooltipStyle style = TooltipStyles.loaded();
         int titleLength = Math.min(style.titleLength(components), components.size());
-        TooltipBounds bounds = TooltipBounds.current();
         int modelOffset = style.modelOffset(ctx != null ? ctx.itemStack() : null, components);
-        int titleMaxWidth = titleMaxWidth(style, bounds.maxWidth(), modelOffset);
 
         List<ClientTooltipComponent> title = new ArrayList<>(components.subList(0, titleLength));
         List<ClientTooltipComponent> rawBody = new ArrayList<>(components.subList(titleLength, components.size()));
@@ -46,6 +44,8 @@ public final class TooltipLayout {
             return components;
         }
 
+        TooltipBounds bounds = TooltipBounds.current().fitting(style.extraTitleWidth(font) + modelOffset);
+        int titleMaxWidth = titleMaxWidth(style, bounds.maxWidth(), modelOffset);
         TooltipDraw.setTitleComponents(title);
         title = TitleOverflowStrategyFactory.getStrategy().processComponentPhase(title, font, titleMaxWidth);
         TooltipDraw.setTitleComponents(title);
