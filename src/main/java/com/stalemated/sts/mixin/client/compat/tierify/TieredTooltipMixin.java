@@ -4,8 +4,8 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.stalemated.lib.mixin.RequiresMod;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.stalemated.sts.compat.tierify.TierifyCompat;
-import draylar.tiered.api.BorderTemplate;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -26,7 +26,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositione
 public abstract class TieredTooltipMixin {
 
     @Inject(method = "renderTieredTooltipFromComponents", at = @At("HEAD"))
-    private static void smart_tooltip_scroll$beginDraw(GuiGraphics context, Font textRenderer, List<ClientTooltipComponent> components, int x, int y, ClientTooltipPositioner positioner, BorderTemplate borderTemplate, CallbackInfo ci) {
+    private static void smart_tooltip_scroll$beginDraw(CallbackInfo ci, @Local(argsOnly = true) GuiGraphics context, @Local(argsOnly = true) Font textRenderer, @Local(argsOnly = true, ordinal = 0) int x, @Local(argsOnly = true, ordinal = 1) int y, @Local(argsOnly = true) ClientTooltipPositioner positioner) {
         TierifyCompat.beginDraw(context, textRenderer, x, y, positioner);
     }
 
@@ -51,7 +51,7 @@ public abstract class TieredTooltipMixin {
     //?} else {
     /*@Inject(method = "renderTieredTooltipFromComponents", at = @At("TAIL"))
     *///?}
-    private static void smart_tooltip_scroll$endDraw(GuiGraphics context, Font textRenderer, List<ClientTooltipComponent> components, int x, int y, ClientTooltipPositioner positioner, BorderTemplate borderTemplate, CallbackInfo ci) {
+    private static void smart_tooltip_scroll$endDraw(CallbackInfo ci, @Local(argsOnly = true) GuiGraphics context, @Local(argsOnly = true) List<ClientTooltipComponent> components) {
         TierifyCompat.endDraw(context, components);
     }
 }

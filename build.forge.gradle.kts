@@ -43,7 +43,7 @@ dependencies {
     annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
 
     compatMods.forEach { mod -> findProperty("deps.$mod")?.let { modCompileOnly(it as String) } }
-    listOf("fragmentum", "tierify").forEach { lib -> findProperty("deps.$lib")?.let { compileOnly(it as String) } }
+    findProperty("deps.fragmentum")?.let { compileOnly(it as String) }
 
     testRuntimeOnly(files(sourceSets.main.get().runtimeClasspath))
     testRuntimeOnly("org.slf4j:slf4j-api:${property("deps.slf4j")}")
